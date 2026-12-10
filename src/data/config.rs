@@ -39,6 +39,11 @@ pub struct Config {
     /// not have access to create assets on the group.
     pub upload_to_group_id: Option<u64>,
 
+    /// If specified, all uploaded assets are uploaded to the given user's
+    /// inventory. Exactly one of `upload_to_user_id` or `upload_to_group_id`
+    /// must be specified when syncing to Roblox.
+    pub upload_to_user_id: Option<u64>,
+
     /// A list of paths that Tarmac should search in to find other Tarmac
     /// projects.
     ///

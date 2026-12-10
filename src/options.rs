@@ -59,11 +59,11 @@ pub struct UploadImageOptions {
     #[structopt(long, default_value = "Uploaded by Tarmac.")]
     pub description: String,
 
-    /// The ID of the user to upload to. Not compatible with `group_id`.
+    /// The ID of the group to upload to. Not compatible with `user_id`.
     #[structopt(long)]
     pub group_id: Option<u64>,
 
-    /// The ID of the group to upload to. Not compatible with `user_id`.
+    /// The ID of the user to upload to. Not compatible with `group_id`.
     #[structopt(long)]
     pub user_id: Option<u64>,
 }

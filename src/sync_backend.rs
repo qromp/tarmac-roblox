@@ -26,13 +26,19 @@ pub struct UploadInfo {
 
 pub struct RobloxSyncBackend<'a> {
     api_client: &'a mut RobloxApiClient,
+    upload_to_user_id: Option<u64>,
     upload_to_group_id: Option<u64>,
 }
 
 impl<'a> RobloxSyncBackend<'a> {
-    pub fn new(api_client: &'a mut RobloxApiClient, upload_to_group_id: Option<u64>) -> Self {
+    pub fn new(
+        api_client: &'a mut RobloxApiClient,
+        upload_to_user_id: Option<u64>,
+        upload_to_group_id: Option<u64>,
+    ) -> Self {
         Self {
             api_client,
+            upload_to_user_id,
             upload_to_group_id,
         }
     }
@@ -48,7 +54,7 @@ impl<'a> SyncBackend for RobloxSyncBackend<'a> {
                 IMAGE.to_string(),
                 data.name.to_string(),
                 "Uploaded by Tarmac.".to_string(),
-                None,
+                self.upload_to_user_id,
                 self.upload_to_group_id,
             )?,
         };

@@ -53,11 +53,12 @@ pub fn sync(global: GlobalOptions, options: SyncOptions) -> Result<(), SyncError
 
     match &options.target {
         SyncTarget::Roblox => {
+            let user_id = session.root_config().upload_to_user_id;
             let group_id = session.root_config().upload_to_group_id;
             sync_session(
                 &mut session,
                 &options,
-                RobloxSyncBackend::new(&mut api_client, group_id),
+                RobloxSyncBackend::new(&mut api_client, user_id, group_id),
             );
         }
         SyncTarget::None => {

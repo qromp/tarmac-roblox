@@ -197,6 +197,9 @@ tarmac help [<subcommand>]
 	* If defined, Tarmac will write a list of asset URLs used by the project to the given file. One URL is printed per line.
 * `upload-to-group-id`, int, **optional**
 	* If defined, Tarmac will attempt to upload all assets to the given Roblox Group. If unable, syncing will fail.
+* `upload-to-user-id`, int, **optional**
+	* If defined, Tarmac will upload all assets to the given Roblox user's inventory.
+	* When syncing to Roblox, exactly one of `upload-to-user-id` or `upload-to-group-id` must be set.
 * `inputs`, list\<InputConfig\>, **optional**
 	* A list of inputs that Tarmac will process.
 * `includes`, list\<path\>, **optional**

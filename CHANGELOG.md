@@ -2,6 +2,9 @@
 
 ## Unreleased Changes
 
+## 0.9.0 (2026-12-10)
+* Added `upload-to-user-id` config option to upload assets to a user's inventory when syncing.
+
 ## 0.7.0 (2020-07-23)
 * Added support for automatically retrying uploads when being rate limited. ([#42](https://github.com/Roblox/tarmac/issues/43))
 
